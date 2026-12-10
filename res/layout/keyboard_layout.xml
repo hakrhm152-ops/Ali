@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#1E1E2C"
+    android:orientation="vertical"
+    android:padding="4dp">
+
+    <!-- الشريط العلوي للأدوات -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btn_settings" android:layout_width="45dp" android:layout_height="38dp" android:text="⚙️" android:backgroundTint="#2D2D44" android:textColor="#FFF"/>
+            <Button android:id="@+id/btn_emoji" android:layout_width="45dp" android:layout_height="38dp" android:text="😀" android:backgroundTint="#2D2D44" android:textColor="#FFF" android:layout_marginStart="4dp"/>
+            <Button android:id="@+id/btn_clipboard" android:layout_width="45dp" android:layout_height="38dp" android:text="📋" android:backgroundTint="#2D2D44" android:textColor="#FFF" android:layout_marginStart="4dp"/>
+            <Button android:id="@+id/btn_calc" android:layout_width="45dp" android:layout_height="38dp" android:text="🧮" android:backgroundTint="#2D2D44" android:textColor="#FFF" android:layout_marginStart="4dp"/>
+            <Button android:id="@+id/btn_translate" android:layout_width="45dp" android:layout_height="38dp" android:text="🌐" android:backgroundTint="#2D2D44" android:textColor="#FFF" android:layout_marginStart="4dp"/>
+            <Button android:id="@+id/btn_tajweed" android:layout_width="55dp" android:layout_height="38dp" android:text="تجويد" android:textSize="11sp" android:backgroundTint="#2D2D44" android:textColor="#FFF" android:layout_marginStart="4dp"/>
+            <Button android:id="@+id/btn_numbers" android:layout_width="55dp" android:layout_height="38dp" android:text="١٢٣/123" android:textSize="10sp" android:backgroundTint="#2D2D44" android:textColor="#FFF" android:layout_marginStart="4dp"/>
+            <Button android:id="@+id/btn_clear_all" android:layout_width="55dp" android:layout_height="38dp" android:text="مسح الكل" android:textSize="10sp" android:backgroundTint="#D9534F" android:textColor="#FFF" android:layout_marginStart="4dp"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- حاوية الآلة الحاسبة المدمجة (مخفية افتراضياً) -->
+    <LinearLayout
+        android:id="@+id/calc_container"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="#252538"
+        android:padding="6dp">
+        
+        <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:orientation="horizontal">
+            <TextView android:id="@+id/tv_calc_display" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="0" android:textColor="#00FFCC" android:textSize="20sp" android:gravity="center_vertical|end" android:paddingEnd="8dp"/>
+            <Button android:id="@+id/btn_calc_insert" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="إدراج الناتج" android:backgroundTint="#28A745" android:textColor="#FFF"/>
+        </LinearLayout>
+        <!-- أزرار الحاسبة يتم توليدها برمجياً لتقليل حجم الكود -->
+        <GridLayout android:id="@+id/calc_grid" android:layout_width="match_parent" android:layout_height="match_parent" android:columnCount="4" android:rowCount="4"/>
+    </LinearLayout>
+
+    <!-- حاوية الترجمة الفورية (مخفية افتراضياً) -->
+    <LinearLayout
+        android:id="@+id/translate_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        android:padding="4dp">
+        <EditText android:id="@+id/et_translate_input" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:hint="اكتب للترجمة للإنجليزية..." android:textColor="#FFF" android:textColorHint="#AAA" android:background="#33334D" android:padding="6dp"/>
+        <Button android:id="@+id/btn_do_translate" android:layout_width="wrap_content" android:layout_height="40dp" android:text="ترجم وأدرج" android:backgroundTint="#007BFF" android:textColor="#FFF" android:layout_marginStart="4dp"/>
+    </LinearLayout>
+
+    <!-- حاوية الحافظة والإيموجي والتجويد (قائمة شبكية ديناميكية) -->
+    <GridView
+        android:id="@+id/dynamic_grid"
+        android:layout_width="match_parent"
+        android:layout_height="210dp"
+        android:numColumns="7"
+        android:visibility="gone"
+        android:verticalSpacing="4dp"
+        android:horizontalSpacing="4dp" />
+
+    <!-- لوحة المفاتيح الأساسية (الحروف والرموز) -->
+    <LinearLayout
+        android:id="@+id/main_keys_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        
+        <!-- صف الأرقام السريع (عربي / إنجليزي) -->
+        <LinearLayout android:id="@+id/row_numbers" android:layout_width="match_parent" android:layout_height="38dp" android:orientation="horizontal"/>
+        <!-- صفوف الحروف -->
+        <LinearLayout android:id="@+id/row_1" android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:layout_marginTop="2dp"/>
+        <LinearLayout android:id="@+id/row_2" android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:layout_marginTop="2dp"/>
+        <LinearLayout android:id="@+id/row_3" android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:layout_marginTop="2dp"/>
+        
+        <!-- الصف السفلي: مسار المسافة، الرموز، الحذف -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="46dp" android:orientation="horizontal" android:layout_marginTop="4dp">
+            <Button android:id="@+id/btn_symbols" android:layout_width="55dp" android:layout_height="match_parent" android:text="!#1" android:backgroundTint="#3A3A52" android:textColor="#FFF"/>
+            <Button android:id="@+id/btn_lang" android:layout_width="45dp" android:layout_height="match_parent" android:text="ع/E" android:backgroundTint="#3A3A52" android:textColor="#FFF" android:layout_marginStart="2dp"/>
+            <Button android:id="@+id/btn_comma" android:layout_width="38dp" android:layout_height="match_parent" android:text="،" android:backgroundTint="#3A3A52" android:textColor="#FFF" android:layout_marginStart="2dp"/>
+            
+            <!-- مسار المسافة (يدعم السحب لتحريك المؤشر) -->
+            <Button android:id="@+id/btn_space" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="مسافة (اسحب للتحريك)" android:textSize="12sp" android:backgroundTint="#4A4A6A" android:textColor="#FFF" android:layout_marginStart="2dp"/>
+            
+            <Button android:id="@+id/btn_dot" android:layout_width="38dp" android:layout_height="match_parent" android:text="." android:backgroundTint="#3A3A52" android:textColor="#FFF" android:layout_marginStart="2dp"/>
+            <Button android:id="@+id/btn_backspace" android:layout_width="55dp" android:layout_height="match_parent" android:text="⌫" android:backgroundTint="#D9534F" android:textColor="#FFF" android:layout_marginStart="2dp"/>
+            <Button android:id="@+id/btn_enter" android:layout_width="55dp" android:layout_height="match_parent" android:text="↵" android:backgroundTint="#28A745" android:textColor="#FFF" android:layout_marginStart="2dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
+
+              
